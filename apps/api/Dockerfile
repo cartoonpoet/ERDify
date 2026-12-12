@@ -1,5 +1,5 @@
 FROM node:26-alpine AS builder
-RUN npm install -g pnpm@10.32.1
+RUN npm install -g --ignore-scripts pnpm@10.32.1
 WORKDIR /app
 COPY . .
 RUN pnpm install --frozen-lockfile --ignore-scripts

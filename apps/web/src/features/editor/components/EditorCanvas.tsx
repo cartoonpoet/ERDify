@@ -122,7 +122,7 @@ const ClickableMiniMap = memo(({
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
     const { zoom } = getViewport();
-    setViewport({ x: rect.width / 2 - flowX * zoom, y: rect.height / 2 - flowY * zoom, zoom });
+    void setViewport({ x: rect.width / 2 - flowX * zoom, y: rect.height / 2 - flowY * zoom, zoom });
   };
 
   const toFlowPoint = (event: ReactPointerEvent<HTMLDivElement>) =>
