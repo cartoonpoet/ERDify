@@ -12,7 +12,7 @@ import { OnEvent } from "@nestjs/event-emitter";
 import { JwtService } from "@nestjs/jwt";
 import type { Server, Socket } from "socket.io";
 import type { MemberRole } from "@erdify/db";
-import type { JwtPayload } from "../auth/strategies/jwt.strategy";
+import { toAccessPayload } from "../auth/strategies/jwt.strategy";
 import { Role } from "../../common/enums/role.enum";
 import { CollaborationService } from "./collaboration.service";
 import { DiagramsService } from "../diagrams/diagrams.service";
@@ -75,7 +75,8 @@ export class CollaborationGateway implements OnGatewayConnection, OnGatewayDisco
     try {
       const token = this.extractToken(client);
       if (!token) throw new Error("no token");
-      const payload = this.jwtService.verify<JwtPayload>(token);
+      const payload = toAccessPayload(this.jwtService.verify(token));
+      if (!payload) throw new Error("not an access token");
       client.data.userId = payload.sub;
       client.data.email = payload.email;
     } catch (err) {
@@ -98,7 +99,13 @@ export class CollaborationGateway implements OnGatewayConnection, OnGatewayDisco
     @MessageBody() payload: { diagramId: string; encoding?: "base64" }
   ): Promise<void> {
     if (!client.data.userId) { client.disconnect(); return; }
-    const { diagramId } = payload;
+    // WS 메시지는 DTO 검증을 거치지 않으므로, 빈 diagramId로 엉뚱한 다이어그램을 조회하지 않게 막는다
+    const diagramId = payload?.diagramId;
+    if (typeof diagramId !== "string" || diagramId === "") {
+      client.emit("error", { message: "diagramId is required" });
+      client.disconnect();
+      return;
+    }
 
     // 입장은 항상 DB로 새로 확인하고, 그 결과로 편집용 캐시를 채운다
     client.data.access = undefined;

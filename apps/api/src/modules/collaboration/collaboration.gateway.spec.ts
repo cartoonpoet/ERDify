@@ -122,6 +122,17 @@ describe("CollaborationGateway", () => {
       expect(client.disconnect).toHaveBeenCalled();
     });
 
+    it.each([
+      ["이메일 인증 토큰", { purpose: "email-verification", email: "a@b.com" }],
+      ["비밀번호 재설정 토큰", { sub: "user-1", purpose: "password-reset" }],
+    ])("로그인 토큰이 아닌 %s이면 연결을 끊는다", (_label, payload) => {
+      mockJwt.verify.mockReturnValue(payload);
+      const client = makeSocket();
+      gateway.handleConnection(client);
+      expect(client.data.userId).toBeUndefined();
+      expect(client.disconnect).toHaveBeenCalled();
+    });
+
     it("sets userId on client.data when token is valid", async () => {
       mockJwt.verify.mockReturnValue({ sub: "user-1", email: "a@b.com" });
       const client = makeSocket();
@@ -148,6 +159,18 @@ describe("CollaborationGateway", () => {
       expect(mockService.addPresence).toHaveBeenCalledWith("d1", "user-1", "socket-1", undefined);
       expect(mockServer.to).toHaveBeenCalledWith("d1");
       expect(mockServer.emit).toHaveBeenCalledWith("presence:state", []);
+    });
+
+    it.each([{}, { diagramId: "" }])("diagramId가 비어 있으면(%o) 조회 없이 연결을 끊는다", async (payload) => {
+      const client = makeSocket();
+      client.data.userId = "user-1";
+
+      await gateway.handleJoin(client, payload as { diagramId: string });
+
+      expect(mockDiagramsService.getDiagramRole).not.toHaveBeenCalled();
+      expect(mockService.joinRoom).not.toHaveBeenCalled();
+      expect(client.emit).toHaveBeenCalledWith("error", { message: "diagramId is required" });
+      expect(client.disconnect).toHaveBeenCalled();
     });
 
     it("disconnects if user has no access to diagram", async () => {

@@ -3,7 +3,7 @@ import { ConfigService } from "@nestjs/config";
 import { JwtService } from "@nestjs/jwt";
 import type { Request } from "express";
 import { AuthService } from "../auth.service";
-import type { JwtPayload } from "../strategies/jwt.strategy";
+import { toAccessPayload, type JwtPayload } from "../strategies/jwt.strategy";
 
 @Injectable()
 export class FlexAuthGuard implements CanActivate {
@@ -45,10 +45,11 @@ export class FlexAuthGuard implements CanActivate {
 
   private verifyJwt(token: string): JwtPayload | null {
     try {
-      return this.jwtService.verify<JwtPayload>(token, {
+      const payload: unknown = this.jwtService.verify(token, {
         // JWT_SECRET is validated at startup — safe to assert
         secret: this.configService.get<string>("JWT_SECRET")!,
       });
+      return toAccessPayload(payload);
     } catch {
       return null;
     }
