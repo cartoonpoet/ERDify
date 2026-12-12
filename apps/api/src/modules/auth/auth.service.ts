@@ -206,7 +206,7 @@ export class AuthService {
     const keyHash = createHash("sha256").update(rawKey).digest("hex");
     const entry = await this.apiKeyRepo.findOne({
       where: { keyHash, revokedAt: IsNull() },
-      relations: ["user"],
+      relations: { user: true },
     });
     if (!entry) return null;
     if (entry.expiresAt && entry.expiresAt < new Date()) return null;
@@ -337,7 +337,7 @@ export class AuthService {
       // 1단계: oauth_accounts에서 (provider, providerId) 조회
       const existingOAuth = await manager.findOne(OauthAccount, {
         where: { provider, providerId },
-        relations: ["user"],
+        relations: { user: true },
       });
       if (existingOAuth) {
         return { user: existingOAuth.user, isNew: false };

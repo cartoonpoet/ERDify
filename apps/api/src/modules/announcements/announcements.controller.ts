@@ -92,7 +92,7 @@ export class AnnouncementsController {
   }
 
   private async assertAdmin(userId: string): Promise<void> {
-    const user = await this.userRepo.findOne({ where: { id: userId }, select: ["isAdmin"] });
+    const user = await this.userRepo.findOne({ where: { id: userId }, select: { isAdmin: true } });
     if (!user?.isAdmin) throw new UnauthorizedException();
   }
 }

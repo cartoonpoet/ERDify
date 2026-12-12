@@ -26,7 +26,7 @@
     "@erdify/contracts": "workspace:*",
     "dotenv": "^17.4.2",
     "reflect-metadata": "^0.2.2",
-    "typeorm": "^0.3.31"
+    "typeorm": "^1.1.4"
   },
   "devDependencies": {
     "@erdify/config-typescript": "workspace:*",
