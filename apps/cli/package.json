@@ -20,10 +20,10 @@
   "devDependencies": {
     "@erdify/config-typescript": "workspace:*",
     "@erdify/domain": "workspace:*",
-    "@types/node": "^22.0.0",
-    "commander": "^12.0.0",
+    "@types/node": "^22.20.8",
+    "commander": "^12.1.0",
     "tsup": "^8.5.1",
-    "tsx": "^4.19.4",
-    "typescript": "^5.8.0"
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
   }
 }

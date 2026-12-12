@@ -19,17 +19,17 @@
   },
   "dependencies": {
     "@erdify/domain": "workspace:*",
-    "react": "^19.0.0"
+    "react": "^19.3.1"
   },
   "devDependencies": {
     "@erdify/config-typescript": "workspace:*",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.3.0",
-    "@types/react": "^19.0.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
     "@vitest/coverage-v8": "^3.2.7",
-    "@xyflow/react": "^12.5.4",
+    "@xyflow/react": "^12.12.1",
     "jsdom": "^26.1.0",
-    "vitest": "^3.1.2"
+    "vitest": "^3.2.7"
   },
   "peerDependencies": {
     "@xyflow/react": "^12.0.0",

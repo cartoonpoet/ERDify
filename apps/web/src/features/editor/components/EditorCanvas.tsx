@@ -300,7 +300,7 @@ export const EditorCanvas = ({ hideMinimap }: { hideMinimap?: boolean }) => {
     }
   }
 
-  function onNodeDragStop(_: MouseEvent, node: EditableTableNodeType) {
+  function onNodeDragStop(_: unknown, node: EditableTableNodeType) {
     applyCommand((doc) => updateEntityPosition(doc, node.id, node.position));
   }
 
