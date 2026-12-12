@@ -31,5 +31,10 @@
     "turbo": "^2.11.14",
     "typescript": "^5.9.3",
     "vitest": "^3.2.7"
+  },
+  "pnpm": {
+    "overrides": {
+      "passport-oauth2": "^1.8.0"
+    }
   }
 }
