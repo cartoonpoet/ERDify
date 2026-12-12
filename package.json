@@ -34,7 +34,8 @@
   },
   "pnpm": {
     "overrides": {
-      "passport-oauth2": "^1.8.0"
+      "passport-oauth2": "^1.8.0",
+      "zod": "^4.6.7"
     }
   }
 }
