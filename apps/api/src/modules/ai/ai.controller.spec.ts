@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { AiController } from "./ai.controller";
 import type { JwtPayload } from "../auth/strategies/jwt.strategy";
 import type { StreamEvent } from "./chat/ai-chat.service";
+import type { AnyMock } from "../../test/mock-types";
 
 vi.mock("@anthropic-ai/sdk", () => ({ default: vi.fn() }));
 vi.mock("openai", () => ({ default: vi.fn() }));
@@ -14,19 +15,19 @@ const makeUser = (sub = "user-1"): JwtPayload => ({
 describe("AiController", () => {
   let controller: AiController;
   let aiServiceMock: {
-    suggestColumns: ReturnType<typeof vi.fn>;
-    getOrgAiSettings: ReturnType<typeof vi.fn>;
-    setOrgProviderKey: ReturnType<typeof vi.fn>;
-    removeOrgProviderKey: ReturnType<typeof vi.fn>;
-    setEnabledModels: ReturnType<typeof vi.fn>;
-    getDiagramAiConfig: ReturnType<typeof vi.fn>;
+    suggestColumns: AnyMock;
+    getOrgAiSettings: AnyMock;
+    setOrgProviderKey: AnyMock;
+    removeOrgProviderKey: AnyMock;
+    setEnabledModels: AnyMock;
+    getDiagramAiConfig: AnyMock;
   };
-  let aiChatServiceMock: { runChat: ReturnType<typeof vi.fn> };
+  let aiChatServiceMock: { runChat: AnyMock };
   let aiHistoryServiceMock: {
-    markAccepted: ReturnType<typeof vi.fn>;
-    findSessions: ReturnType<typeof vi.fn>;
-    createSession: ReturnType<typeof vi.fn>;
-    findSessionMessages: ReturnType<typeof vi.fn>;
+    markAccepted: AnyMock;
+    findSessions: AnyMock;
+    createSession: AnyMock;
+    findSessionMessages: AnyMock;
   };
 
   beforeEach(() => {

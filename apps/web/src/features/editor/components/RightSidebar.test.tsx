@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { useEditorStore } from "@/features/editor/store/useEditorStore";
 import { RightSidebar } from "./RightSidebar";
+import type { AnyMock } from "@/test/mock-types";
 
 vi.mock("./right-sidebar.css", () => ({
   container: "",
@@ -42,9 +43,9 @@ interface FakeState {
   rightSidebarActiveTab: number;
   rightSidebarPanelOpen: boolean;
   rightSidebarWidth: number;
-  setRightSidebarActiveTab: ReturnType<typeof vi.fn>;
-  setRightSidebarPanelOpen: ReturnType<typeof vi.fn>;
-  setRightSidebarWidth: ReturnType<typeof vi.fn>;
+  setRightSidebarActiveTab: AnyMock;
+  setRightSidebarPanelOpen: AnyMock;
+  setRightSidebarWidth: AnyMock;
 }
 
 const makeState = (overrides: Partial<FakeState> = {}): FakeState => ({

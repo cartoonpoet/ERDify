@@ -4,6 +4,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { AIDiffReviewPanel } from "./AIDiffReviewPanel";
 import type { DiffChange } from "@erdify/contracts";
 import type { DiagramDocument } from "@erdify/domain";
+import type { AnyMock } from "@/test/mock-types";
 
 const makeEmptyDoc = (id = "doc-1"): DiagramDocument => ({
   format: "erdify.schema.v1",
@@ -24,8 +25,8 @@ const makeDoc = (entities: DiagramDocument["entities"]): DiagramDocument => ({
 });
 
 describe("AIDiffReviewPanel", () => {
-  let onAccept: ReturnType<typeof vi.fn>;
-  let onReject: ReturnType<typeof vi.fn>;
+  let onAccept: AnyMock;
+  let onReject: AnyMock;
 
   beforeEach(() => {
     onAccept = vi.fn();

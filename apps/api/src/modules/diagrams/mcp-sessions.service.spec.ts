@@ -3,6 +3,7 @@ import type { Diagram, DiagramVersion, McpSession } from "@erdify/db";
 import type { Repository } from "typeorm";
 import { McpSessionsService } from "./mcp-sessions.service";
 import type { DiagramsService } from "./diagrams.service";
+import type { AnyMock } from "../../test/mock-types";
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -25,10 +26,10 @@ const makeSession = (o: Partial<McpSession> = {}): McpSession =>
   }) as McpSession;
 
 type MockRepo<_T> = {
-  findOne: ReturnType<typeof vi.fn>;
-  find: ReturnType<typeof vi.fn>;
-  create: ReturnType<typeof vi.fn>;
-  save: ReturnType<typeof vi.fn>;
+  findOne: AnyMock;
+  find: AnyMock;
+  create: AnyMock;
+  save: AnyMock;
 };
 
 // ── Tests ─────────────────────────────────────────────────────────────────────
@@ -38,8 +39,8 @@ describe("McpSessionsService", () => {
   let sessionRepo: MockRepo<McpSession>;
   let diagramRepo: MockRepo<Diagram>;
   let versionRepo: MockRepo<DiagramVersion>;
-  let eventEmitter: { emit: ReturnType<typeof vi.fn> };
-  let diagramsService: { assertEditorAccess: ReturnType<typeof vi.fn>; assertReadAccess: ReturnType<typeof vi.fn> };
+  let eventEmitter: { emit: AnyMock };
+  let diagramsService: { assertEditorAccess: AnyMock; assertReadAccess: AnyMock };
 
   beforeEach(() => {
     sessionRepo = { findOne: vi.fn(), find: vi.fn(), create: vi.fn(), save: vi.fn() };

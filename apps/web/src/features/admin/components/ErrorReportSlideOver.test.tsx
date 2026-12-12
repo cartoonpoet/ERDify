@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { GroupedErrorReport, OccurrenceItem } from "@/shared/api/errorReports.api";
 import * as errorReportsApi from "@/shared/api/errorReports.api";
 import { ErrorReportSlideOver } from "./ErrorReportSlideOver";
+import type { AnyMock } from "@/test/mock-types";
 
 vi.mock("@/shared/api/errorReports.api");
 vi.mock("../admin.css", () => ({
@@ -141,7 +142,7 @@ describe("ErrorReportSlideOver", () => {
 
     await waitFor(() => expect(screen.getByText("✓ 복사됨")).toBeInTheDocument());
 
-    const writeText = navigator.clipboard.writeText as ReturnType<typeof vi.fn>;
+    const writeText = navigator.clipboard.writeText as AnyMock;
     expect(writeText).toHaveBeenCalledTimes(1);
     const copiedText = writeText.mock.calls[0]![0] as string;
 
@@ -165,11 +166,11 @@ describe("ErrorReportSlideOver", () => {
     fireEvent.click(screen.getByText("Claude에게 복사"));
 
     await waitFor(() => {
-      const writeText = navigator.clipboard.writeText as ReturnType<typeof vi.fn>;
+      const writeText = navigator.clipboard.writeText as AnyMock;
       expect(writeText).toHaveBeenCalledTimes(1);
     });
 
-    const writeText = navigator.clipboard.writeText as ReturnType<typeof vi.fn>;
+    const writeText = navigator.clipboard.writeText as AnyMock;
     const copiedText = writeText.mock.calls[0]![0] as string;
 
     expect(copiedText).toContain("- **URL**: https://app.example.com/orgs");

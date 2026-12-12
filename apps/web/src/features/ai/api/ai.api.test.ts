@@ -14,6 +14,7 @@ import {
   type AiChatStreamOptions,
 } from "./ai.api";
 import { httpClient } from "@/shared/api/httpClient";
+import type { AnyMock } from "@/test/mock-types";
 
 vi.mock("@/shared/api/httpClient", () => ({
   API_BASE_URL: "http://test-api",
@@ -156,10 +157,10 @@ const makeSseResponse = (
 };
 
 const makeStreamOptions = (): AiChatStreamOptions & {
-  onText: ReturnType<typeof vi.fn>;
-  onDone: ReturnType<typeof vi.fn>;
-  onError: ReturnType<typeof vi.fn>;
-  onStatus: ReturnType<typeof vi.fn>;
+  onText: AnyMock;
+  onDone: AnyMock;
+  onError: AnyMock;
+  onStatus: AnyMock;
 } => ({
   diagramId: "diag-1",
   message: "테이블 추가해줘",

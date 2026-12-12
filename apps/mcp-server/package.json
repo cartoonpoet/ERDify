@@ -26,10 +26,10 @@
     "@erdify/config-typescript": "workspace:*",
     "@erdify/domain": "workspace:*",
     "@types/node": "^22.20.8",
-    "@vitest/coverage-v8": "^3.2.7",
+    "@vitest/coverage-v8": "^4.1.12",
     "tsup": "^8.5.1",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "vitest": "^3.2.7"
+    "vitest": "^4.1.12"
   }
 }

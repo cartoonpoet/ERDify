@@ -1,6 +1,6 @@
 import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 import path from "node:path";
 
 export default defineConfig({
@@ -9,6 +9,8 @@ export default defineConfig({
     alias: { "@": path.resolve(__dirname, "src") },
   },
   test: {
+    // vitest 4부터 dist가 기본 제외 목록에서 빠져서 빌드된 테스트까지 돌지 않도록 직접 뺀다.
+    exclude: [...configDefaults.exclude, "**/dist/**"],
     environment: "jsdom",
     globals: true,
     setupFiles: ["src/test/setup.ts"],

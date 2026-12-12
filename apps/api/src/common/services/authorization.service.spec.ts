@@ -2,8 +2,9 @@ import { ForbiddenException } from "@nestjs/common";
 import type { OrganizationMember } from "@erdify/db";
 import type { Repository } from "typeorm";
 import { AuthorizationService } from "./authorization.service";
+import type { AnyMock } from "../../test/mock-types";
 
-type MockRepo = { findOne: ReturnType<typeof vi.fn> };
+type MockRepo = { findOne: AnyMock };
 
 describe("AuthorizationService", () => {
   let service: AuthorizationService;
