@@ -4,6 +4,7 @@ import * as apiKeysApi from "@/shared/api/api-keys.api";
 import type { ApiKeyItem, ApiKeyCreated } from "@/shared/api/api-keys.api";
 import * as clipboardUtil from "@/shared/utils/clipboard";
 import { ApiKeysPanel } from "./ApiKeysPanel";
+import type { AnyMock } from "@/test/mock-types";
 
 vi.mock("@/shared/api/api-keys.api");
 vi.mock("@/shared/utils/clipboard", () => ({
@@ -181,7 +182,7 @@ it("submitting create form calls createApiKey and shows reveal box", async () =>
 
   await waitFor(() => {
     expect(apiKeysApi.createApiKey).toHaveBeenCalled();
-    expect((apiKeysApi.createApiKey as ReturnType<typeof vi.fn>).mock.calls[0]?.[0]).toMatchObject(
+    expect((apiKeysApi.createApiKey as AnyMock).mock.calls[0]?.[0]).toMatchObject(
       { name: "Test Key" }
     );
     expect(screen.getByText("erd_secret_abc123")).toBeInTheDocument();
@@ -263,7 +264,7 @@ it("폐기 button shows confirm and calls revokeApiKey on 확인", async () => {
 
   await waitFor(() => {
     expect(apiKeysApi.revokeApiKey).toHaveBeenCalled();
-    expect((apiKeysApi.revokeApiKey as ReturnType<typeof vi.fn>).mock.calls[0]?.[0]).toBe("key-1");
+    expect((apiKeysApi.revokeApiKey as AnyMock).mock.calls[0]?.[0]).toBe("key-1");
   });
 });
 
@@ -316,6 +317,6 @@ it("재생성 button shows confirm and calls regenerateApiKey on 확인", async 
 
   await waitFor(() => {
     expect(apiKeysApi.regenerateApiKey).toHaveBeenCalled();
-    expect((apiKeysApi.regenerateApiKey as ReturnType<typeof vi.fn>).mock.calls[0]?.[0]).toBe("key-1");
+    expect((apiKeysApi.regenerateApiKey as AnyMock).mock.calls[0]?.[0]).toBe("key-1");
   });
 });

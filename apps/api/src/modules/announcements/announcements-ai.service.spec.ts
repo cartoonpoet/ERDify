@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { AiService } from "../ai/ai.service";
 import { AnnouncementsAiService } from "./announcements-ai.service";
+import type { AnyMock } from "../../test/mock-types";
 
 describe("AnnouncementsAiService", () => {
   let service: AnnouncementsAiService;
-  let completeForUser: ReturnType<typeof vi.fn>;
+  let completeForUser: AnyMock;
 
   beforeEach(() => {
     completeForUser = vi.fn();

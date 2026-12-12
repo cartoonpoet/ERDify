@@ -12,6 +12,7 @@ import type { DiagramDocument } from "@erdify/domain";
 import * as erdifyDomain from "@erdify/domain";
 import type { CollaborationService } from "../collaboration/collaboration.service";
 import type { EventEmitter2 } from "@nestjs/event-emitter";
+import type { AnyMock } from "../../test/mock-types";
 
 const makeDoc = (overrides: Partial<DiagramDocument> = {}): DiagramDocument => ({
   format: "erdify.schema.v1",
@@ -28,12 +29,12 @@ const makeDoc = (overrides: Partial<DiagramDocument> = {}): DiagramDocument => (
 });
 
 type MockRepo<_T> = {
-  findOne: ReturnType<typeof vi.fn>;
-  find: ReturnType<typeof vi.fn>;
-  create: ReturnType<typeof vi.fn>;
-  save: ReturnType<typeof vi.fn>;
-  query: ReturnType<typeof vi.fn>;
-  remove?: ReturnType<typeof vi.fn>;
+  findOne: AnyMock;
+  find: AnyMock;
+  create: AnyMock;
+  save: AnyMock;
+  query: AnyMock;
+  remove?: AnyMock;
 };
 
 const makeProject = (o: Partial<Project> = {}): Project =>

@@ -5,6 +5,7 @@ import type { JwtService } from "@nestjs/jwt";
 import type { ApiKey, Invite, OauthAccount, Organization, OrganizationMember, User } from "@erdify/db";
 import type { DataSource, Repository } from "typeorm";
 import { AuthService } from "./auth.service";
+import type { AnyMock } from "../../test/mock-types";
 
 vi.mock("bcryptjs", () => ({
   hash: vi.fn(),
@@ -12,26 +13,26 @@ vi.mock("bcryptjs", () => ({
 }));
 
 type MockRepo<_T> = {
-  findOne: ReturnType<typeof vi.fn>;
-  create: ReturnType<typeof vi.fn>;
-  save: ReturnType<typeof vi.fn>;
-  find: ReturnType<typeof vi.fn>;
-  count: ReturnType<typeof vi.fn>;
-  delete: ReturnType<typeof vi.fn>;
+  findOne: AnyMock;
+  create: AnyMock;
+  save: AnyMock;
+  find: AnyMock;
+  count: AnyMock;
+  delete: AnyMock;
 };
 
 describe("AuthService", () => {
   let service: AuthService;
   let userRepo: MockRepo<User>;
   let apiKeyRepo: MockRepo<ApiKey>;
-  let inviteRepo: { find: ReturnType<typeof vi.fn>; save: ReturnType<typeof vi.fn> };
-  let memberRepo: { findOne: ReturnType<typeof vi.fn>; find: ReturnType<typeof vi.fn>; create: ReturnType<typeof vi.fn>; save: ReturnType<typeof vi.fn> };
-  let orgRepo: { find: ReturnType<typeof vi.fn>; remove: ReturnType<typeof vi.fn> };
+  let inviteRepo: { find: AnyMock; save: AnyMock };
+  let memberRepo: { findOne: AnyMock; find: AnyMock; create: AnyMock; save: AnyMock };
+  let orgRepo: { find: AnyMock; remove: AnyMock };
   let oauthAccountRepo: MockRepo<OauthAccount>;
-  let jwtService: { sign: ReturnType<typeof vi.fn>; verify: ReturnType<typeof vi.fn> };
-  let emailService: { sendVerificationEmail: ReturnType<typeof vi.fn>; sendInviteEmail: ReturnType<typeof vi.fn> };
-  let configService: { get: ReturnType<typeof vi.fn> };
-  let dataSource: { transaction: ReturnType<typeof vi.fn> };
+  let jwtService: { sign: AnyMock; verify: AnyMock };
+  let emailService: { sendVerificationEmail: AnyMock; sendInviteEmail: AnyMock };
+  let configService: { get: AnyMock };
+  let dataSource: { transaction: AnyMock };
 
   beforeEach(() => {
     userRepo = { findOne: vi.fn(), create: vi.fn(), save: vi.fn(), find: vi.fn(), count: vi.fn(), delete: vi.fn() };

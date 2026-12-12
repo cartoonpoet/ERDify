@@ -3,6 +3,7 @@ import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
 import { ErrorReportsService, type CreateErrorReportDto } from "./error-reports.service";
+import { ERROR_TYPES, ResolveErrorReportDto } from "./dto/resolve-error-report.dto";
 import { User } from "@erdify/db";
 import type { ErrorType } from "@erdify/db";
 
@@ -51,10 +52,11 @@ export class ErrorReportsController {
     @Query("path") path: string,
   ) {
     await this.assertAdmin(req.user.sub);
-    const VALID_ERROR_TYPES: ErrorType[] = ["5xx", "network", "403", "404"];
-    if (!VALID_ERROR_TYPES.includes(errorType)) {
+    if (!ERROR_TYPES.includes(errorType)) {
       throw new BadRequestException(`Invalid errorType: ${errorType}`);
     }
+    // ?path=a&path=b처럼 배열로 오면 그대로 where에 들어가므로 문자열만 받는다
+    if (typeof path !== "string" || path === "") throw new BadRequestException("path is required");
     const records = await this.service.getOccurrences(errorType, path);
     return records.map((r) => ({
       id: r.id,
@@ -73,7 +75,7 @@ export class ErrorReportsController {
 
   @Patch("resolve")
   async resolve(
-    @Body() body: { path: string; errorType: ErrorType; note?: string },
+    @Body() body: ResolveErrorReportDto,
     @Req() req: { user: { sub: string } },
   ): Promise<void> {
     await this.assertAdmin(req.user.sub);
@@ -81,7 +83,7 @@ export class ErrorReportsController {
   }
 
   private async assertAdmin(userId: string): Promise<void> {
-    const user = await this.userRepo.findOne({ where: { id: userId }, select: ["isAdmin"] });
+    const user = await this.userRepo.findOne({ where: { id: userId }, select: { isAdmin: true } });
     if (!user?.isAdmin) throw new UnauthorizedException();
   }
 }

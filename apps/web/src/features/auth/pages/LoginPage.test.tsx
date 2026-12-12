@@ -2,10 +2,11 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { LoginPage } from "./LoginPage";
 import * as authApi from "@/shared/api/auth.api";
+import type { AnyMock } from "@/test/mock-types";
 
 vi.mock("@/shared/api/auth.api");
 vi.mock("@/shared/store/useAuthStore", () => ({
-  useAuthStore: (selector: (s: { token: null; setToken: ReturnType<typeof vi.fn>; clearToken: ReturnType<typeof vi.fn> }) => unknown) =>
+  useAuthStore: (selector: (s: { token: null; setToken: AnyMock; clearToken: AnyMock }) => unknown) =>
     selector({ token: null, setToken: vi.fn(), clearToken: vi.fn() })
 }));
 

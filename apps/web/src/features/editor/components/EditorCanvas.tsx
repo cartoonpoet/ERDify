@@ -122,7 +122,7 @@ const ClickableMiniMap = memo(({
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
     const { zoom } = getViewport();
-    setViewport({ x: rect.width / 2 - flowX * zoom, y: rect.height / 2 - flowY * zoom, zoom });
+    void setViewport({ x: rect.width / 2 - flowX * zoom, y: rect.height / 2 - flowY * zoom, zoom });
   };
 
   const toFlowPoint = (event: ReactPointerEvent<HTMLDivElement>) =>
@@ -300,7 +300,7 @@ export const EditorCanvas = ({ hideMinimap }: { hideMinimap?: boolean }) => {
     }
   }
 
-  function onNodeDragStop(_: MouseEvent, node: EditableTableNodeType) {
+  function onNodeDragStop(_: unknown, node: EditableTableNodeType) {
     applyCommand((doc) => updateEntityPosition(doc, node.id, node.position));
   }
 

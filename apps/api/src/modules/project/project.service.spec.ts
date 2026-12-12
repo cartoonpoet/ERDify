@@ -3,13 +3,14 @@ import type { OrganizationMember, Project } from "@erdify/db";
 import type { Repository } from "typeorm";
 import { AuthorizationService } from "../../common/services/authorization.service";
 import { ProjectService } from "./project.service";
+import type { AnyMock } from "../../test/mock-types";
 
 type MockRepo<_T> = {
-  findOne: ReturnType<typeof vi.fn>;
-  find: ReturnType<typeof vi.fn>;
-  create: ReturnType<typeof vi.fn>;
-  save: ReturnType<typeof vi.fn>;
-  remove: ReturnType<typeof vi.fn>;
+  findOne: AnyMock;
+  find: AnyMock;
+  create: AnyMock;
+  save: AnyMock;
+  remove: AnyMock;
 };
 
 const makeProject = (overrides: Partial<Project> = {}): Project =>

@@ -9,13 +9,14 @@ import type { Repository } from "typeorm";
 import type { EmailService } from "../email/email.service";
 import type { ConfigService } from "@nestjs/config";
 import { OrganizationService } from "./organization.service";
+import type { AnyMock } from "../../test/mock-types";
 
 type MockRepo<_T> = {
-  findOne: ReturnType<typeof vi.fn>;
-  find?: ReturnType<typeof vi.fn>;
-  create: ReturnType<typeof vi.fn>;
-  save: ReturnType<typeof vi.fn>;
-  remove: ReturnType<typeof vi.fn>;
+  findOne: AnyMock;
+  find?: AnyMock;
+  create: AnyMock;
+  save: AnyMock;
+  remove: AnyMock;
 };
 
 const makeOrg = (overrides: Partial<Organization> = {}): Organization =>
@@ -30,13 +31,13 @@ describe("OrganizationService", () => {
   let memberRepo: MockRepo<OrganizationMember>;
   let userRepo: MockRepo<User>;
   let inviteRepo: {
-    findOne: ReturnType<typeof vi.fn>;
-    find: ReturnType<typeof vi.fn>;
-    save: ReturnType<typeof vi.fn>;
-    remove: ReturnType<typeof vi.fn>;
+    findOne: AnyMock;
+    find: AnyMock;
+    save: AnyMock;
+    remove: AnyMock;
   };
-  let emailService: { sendInviteEmail: ReturnType<typeof vi.fn> };
-  let config: { get: ReturnType<typeof vi.fn> };
+  let emailService: { sendInviteEmail: AnyMock };
+  let config: { get: AnyMock };
 
   beforeEach(() => {
     orgRepo = { findOne: vi.fn(), create: vi.fn(), save: vi.fn(), remove: vi.fn() };

@@ -18,6 +18,7 @@ import { useEditorStore } from "@/features/editor/store/useEditorStore";
 import type { EditorState } from "@/features/editor/store/useEditorStore";
 import type { EditableTableNodeType } from "@/features/editor/store/useEditorStore";
 import { useColumnNameSuggestions } from "@/features/editor/hooks/useColumnNameSuggestions";
+import type { AnyMock } from "@/test/mock-types";
 
 vi.mock("@xyflow/react", async (importOriginal) => {
   const actual = await importOriginal<typeof XYFlowModule>();
@@ -213,9 +214,9 @@ interface StoreOverrides {
   allSchemas?: string[];
   indexesByEntityId?: Map<string, DiagramIndex[]>;
   flashingEntityId?: string | null;
-  applyCommand?: ReturnType<typeof vi.fn>;
-  setSelectedEntity?: ReturnType<typeof vi.fn>;
-  setFlashingEntityId?: ReturnType<typeof vi.fn>;
+  applyCommand?: AnyMock;
+  setSelectedEntity?: AnyMock;
+  setFlashingEntityId?: AnyMock;
 }
 
 const setupStore = (overrides: StoreOverrides = {}) => {

@@ -3,12 +3,13 @@ import type { Announcement } from "@erdify/db";
 import type { Repository } from "typeorm";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { AnnouncementsService } from "./announcements.service";
+import type { AnyMock } from "../../test/mock-types";
 
 type MockRepo = {
-  find: ReturnType<typeof vi.fn>;
-  findOne: ReturnType<typeof vi.fn>;
-  save: ReturnType<typeof vi.fn>;
-  delete: ReturnType<typeof vi.fn>;
+  find: AnyMock;
+  findOne: AnyMock;
+  save: AnyMock;
+  delete: AnyMock;
 };
 
 describe("AnnouncementsService", () => {

@@ -6,31 +6,38 @@ import { OrganizationAiSettings, Diagram, OrganizationMember } from "@erdify/db"
 import { AiService } from "./ai.service";
 import { UsageService } from "../usage/usage.service";
 import { encrypt } from "../../common/utils/field-cipher";
+import type { AnyMock } from "../../test/mock-types";
 
 // field-cipher.ts의 encrypt/decrypt는 FIELD_ENCRYPTION_KEY(64자리 hex)가 설정되어 있어야
 // 동작한다(미설정 시 에러 throw). 이 스펙은 실제 암복호화 경로를 태우므로 테스트 전용 키를 채운다.
 const TEST_FIELD_ENCRYPTION_KEY = "1".repeat(64);
 
-let anthropicCreateMock: ReturnType<typeof vi.fn>;
-let openaiCreateMock: ReturnType<typeof vi.fn>;
-let geminiGenerateMock: ReturnType<typeof vi.fn>;
+let anthropicCreateMock: AnyMock;
+let openaiCreateMock: AnyMock;
+let geminiGenerateMock: AnyMock;
 
 vi.mock("@anthropic-ai/sdk", () => ({
-  default: vi.fn().mockImplementation(() => ({
-    messages: { create: (...args: unknown[]) => anthropicCreateMock(...args) },
-  })),
+  default: vi.fn().mockImplementation(function () {
+    return {
+      messages: { create: (...args: unknown[]) => anthropicCreateMock(...args) },
+    };
+  }),
 }));
 
 vi.mock("openai", () => ({
-  default: vi.fn().mockImplementation(() => ({
-    chat: { completions: { create: (...args: unknown[]) => openaiCreateMock(...args) } },
-  })),
+  default: vi.fn().mockImplementation(function () {
+    return {
+      chat: { completions: { create: (...args: unknown[]) => openaiCreateMock(...args) } },
+    };
+  }),
 }));
 
 vi.mock("@google/generative-ai", () => ({
-  GoogleGenerativeAI: vi.fn().mockImplementation(() => ({
-    getGenerativeModel: vi.fn(() => ({ generateContent: (...args: unknown[]) => geminiGenerateMock(...args) })),
-  })),
+  GoogleGenerativeAI: vi.fn().mockImplementation(function () {
+    return {
+      getGenerativeModel: vi.fn(() => ({ generateContent: (...args: unknown[]) => geminiGenerateMock(...args) })),
+    };
+  }),
 }));
 
 const makeRepo = (overrides: Record<string, unknown> = {}) => ({

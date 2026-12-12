@@ -48,6 +48,7 @@ vi.mock("@/features/editor/store/useEditorStore", () => ({
 
 import { useRealtimeCollaboration } from "./useRealtimeCollaboration";
 import { io } from "socket.io-client";
+import type { AnyMock } from "@/test/mock-types";
 
 function makeEmptyDoc(): DiagramDocument {
   return {
@@ -87,7 +88,7 @@ describe("useRealtimeCollaboration", () => {
 
   it("emits join on connect", () => {
     renderHook(() => useRealtimeCollaboration("d1"));
-    const connectCall = (mockSocket.on as ReturnType<typeof vi.fn>).mock.calls.find(
+    const connectCall = (mockSocket.on as AnyMock).mock.calls.find(
       (c: unknown[]) => c[0] === "connect"
     );
     act(() => { (connectCall![1] as () => void)(); });
@@ -100,7 +101,7 @@ describe("useRealtimeCollaboration", () => {
     const doc = Automerge.from(makeEmptyDoc() as unknown as Record<string, unknown>);
     const bytes = Automerge.save(doc);
 
-    const initCall = (mockSocket.on as ReturnType<typeof vi.fn>).mock.calls.find(
+    const initCall = (mockSocket.on as AnyMock).mock.calls.find(
       (c: unknown[]) => c[0] === "am:init"
     );
     await act(async () => { await (initCall![1] as (b: number[]) => Promise<void>)(Array.from(bytes)); });
@@ -115,7 +116,7 @@ describe("useRealtimeCollaboration", () => {
 
     const doc = Automerge.from(makeEmptyDoc() as unknown as Record<string, unknown>);
     const initBytes = Automerge.save(doc);
-    const initCall = (mockSocket.on as ReturnType<typeof vi.fn>).mock.calls.find(
+    const initCall = (mockSocket.on as AnyMock).mock.calls.find(
       (c: unknown[]) => c[0] === "am:init"
     );
     await act(async () => { await (initCall![1] as (b: number[]) => Promise<void>)(Array.from(initBytes)); });
@@ -127,7 +128,7 @@ describe("useRealtimeCollaboration", () => {
     });
     const change = Automerge.getLastLocalChange(newDoc)!;
 
-    const changeCall = (mockSocket.on as ReturnType<typeof vi.fn>).mock.calls.find(
+    const changeCall = (mockSocket.on as AnyMock).mock.calls.find(
       (c: unknown[]) => c[0] === "am:change"
     );
     act(() => { (changeCall![1] as (b: number[]) => void)(Array.from(change)); });
@@ -142,11 +143,11 @@ describe("useRealtimeCollaboration", () => {
     const setupJoined = async () => {
       const { unmount } = renderHook(() => useRealtimeCollaboration("d1"));
       const doc = Automerge.from(makeEmptyDoc() as unknown as Record<string, unknown>);
-      const initCall = (mockSocket.on as ReturnType<typeof vi.fn>).mock.calls.find(
+      const initCall = (mockSocket.on as AnyMock).mock.calls.find(
         (c: unknown[]) => c[0] === "am:init"
       );
       await act(async () => { await (initCall![1] as (b: number[]) => Promise<void>)(Array.from(Automerge.save(doc))); });
-      const changeCall = (mockSocket.on as ReturnType<typeof vi.fn>).mock.calls.find(
+      const changeCall = (mockSocket.on as AnyMock).mock.calls.find(
         (c: unknown[]) => c[0] === "am:change"
       );
       mockApplyRemoteDocument.mockClear();
@@ -202,13 +203,13 @@ describe("useRealtimeCollaboration", () => {
 
       // 내 편집: 스토어 문서가 바뀌면 구독자가 Automerge 변경을 만들어 보낸다
       // 첫 구독이 협업 소켓의 송신 구독이다(두 번째는 usePresence)
-      const listener = (storeHook.subscribe as ReturnType<typeof vi.fn>).mock.calls[0]![0] as (s: unknown, p: unknown) => Promise<void>;
+      const listener = (storeHook.subscribe as AnyMock).mock.calls[0]![0] as (s: unknown, p: unknown) => Promise<void>;
       const localNext: DiagramDocument = {
         ...initial,
         entities: [{ id: "mine", name: "mine", logicalName: null, comment: null, color: null, columns: [] }],
       };
       await act(async () => { await listener({ document: localNext }, { document: initial }); });
-      const sent = (mockSocket.emit as ReturnType<typeof vi.fn>).mock.calls.filter((c: unknown[]) => c[0] === "am:change");
+      const sent = (mockSocket.emit as AnyMock).mock.calls.filter((c: unknown[]) => c[0] === "am:change");
       expect(sent).toHaveLength(1);
 
       // 동료의 원격 편집(내 편집과 동시)
@@ -243,17 +244,17 @@ describe("useRealtimeCollaboration", () => {
       ...makeEmptyDoc(),
       entities: [{ id: "e-local", name: "Local", logicalName: null, comment: null, color: null, columns: [] }]
     };
-    (storeHook.getState as ReturnType<typeof vi.fn>).mockReturnValueOnce({ isDirty: true, document: localDoc });
+    (storeHook.getState as AnyMock).mockReturnValueOnce({ isDirty: true, document: localDoc });
 
     renderHook(() => useRealtimeCollaboration("d1"));
 
     const doc = Automerge.from(makeEmptyDoc() as unknown as Record<string, unknown>);
-    const initCall = (mockSocket.on as ReturnType<typeof vi.fn>).mock.calls.find(
+    const initCall = (mockSocket.on as AnyMock).mock.calls.find(
       (c: unknown[]) => c[0] === "am:init"
     );
     await act(async () => { await (initCall![1] as (b: string) => Promise<void>)(Buffer.from(Automerge.save(doc)).toString("base64")); });
 
-    const changeCall = (mockSocket.emit as ReturnType<typeof vi.fn>).mock.calls.find(
+    const changeCall = (mockSocket.emit as AnyMock).mock.calls.find(
       (c: unknown[]) => c[0] === "am:change"
     );
     expect(typeof changeCall![1]).toBe("string");
@@ -269,13 +270,13 @@ describe("useRealtimeCollaboration", () => {
       ...makeEmptyDoc(),
       entities: [{ id: "e-local", name: "Local", logicalName: null, comment: null, color: null, columns: [] }]
     };
-    (storeHook.getState as ReturnType<typeof vi.fn>).mockReturnValueOnce({ isDirty: true, document: localDoc });
+    (storeHook.getState as AnyMock).mockReturnValueOnce({ isDirty: true, document: localDoc });
 
     renderHook(() => useRealtimeCollaboration("d1"));
 
     const doc = Automerge.from(makeEmptyDoc() as unknown as Record<string, unknown>);
     const bytes = Automerge.save(doc);
-    const initCall = (mockSocket.on as ReturnType<typeof vi.fn>).mock.calls.find(
+    const initCall = (mockSocket.on as AnyMock).mock.calls.find(
       (c: unknown[]) => c[0] === "am:init"
     );
     await act(async () => { await (initCall![1] as (b: number[]) => Promise<void>)(Array.from(bytes)); });
@@ -284,7 +285,7 @@ describe("useRealtimeCollaboration", () => {
     expect(mockSetDocument).toHaveBeenCalledWith(
       expect.objectContaining({ entities: expect.arrayContaining([expect.objectContaining({ id: "e-local" })]) })
     );
-    const changeCall = (mockSocket.emit as ReturnType<typeof vi.fn>).mock.calls.find(
+    const changeCall = (mockSocket.emit as AnyMock).mock.calls.find(
       (c: unknown[]) => c[0] === "am:change"
     );
     expect(changeCall).toBeTruthy();
@@ -303,7 +304,7 @@ describe("useRealtimeCollaboration", () => {
 
     const doc = Automerge.from(makeEmptyDoc() as unknown as Record<string, unknown>);
     const bytes = Automerge.save(doc);
-    const initCall = (mockSocket.on as ReturnType<typeof vi.fn>).mock.calls.find(
+    const initCall = (mockSocket.on as AnyMock).mock.calls.find(
       (c: unknown[]) => c[0] === "am:init"
     );
 
@@ -316,10 +317,10 @@ describe("useRealtimeCollaboration", () => {
       ...makeEmptyDoc(),
       entities: [{ id: "e-local-2", name: "Local2", logicalName: null, comment: null, color: null, columns: [] }]
     };
-    (storeHook.getState as ReturnType<typeof vi.fn>).mockReturnValueOnce({ isDirty: true, document: localDoc });
+    (storeHook.getState as AnyMock).mockReturnValueOnce({ isDirty: true, document: localDoc });
     await act(async () => { await (initCall![1] as (b: number[]) => Promise<void>)(Array.from(bytes)); });
 
-    const changeCalls = (mockSocket.emit as ReturnType<typeof vi.fn>).mock.calls.filter(
+    const changeCalls = (mockSocket.emit as AnyMock).mock.calls.filter(
       (c: unknown[]) => c[0] === "am:change"
     );
     expect(changeCalls.length).toBeGreaterThan(0);
@@ -343,17 +344,17 @@ describe("useRealtimeCollaboration", () => {
     const localDoc: DiagramDocument = { ...makeEmptyDoc(), entities: [{ ...sharedEntity }] };
     const serverDocDeleted = Automerge.from(makeEmptyDoc() as unknown as Record<string, unknown>);
 
-    (storeHook.getState as ReturnType<typeof vi.fn>).mockReturnValueOnce({
+    (storeHook.getState as AnyMock).mockReturnValueOnce({
       isDirty: true,
       document: localDoc,
       baselineDocument: loadedDoc,
     });
-    const initCall = (mockSocket.on as ReturnType<typeof vi.fn>).mock.calls.find(
+    const initCall = (mockSocket.on as AnyMock).mock.calls.find(
       (c: unknown[]) => c[0] === "am:init"
     );
     await act(async () => { await (initCall![1] as (b: number[]) => Promise<void>)(Array.from(Automerge.save(serverDocDeleted))); });
 
-    const changeCalls = (mockSocket.emit as ReturnType<typeof vi.fn>).mock.calls.filter(
+    const changeCalls = (mockSocket.emit as AnyMock).mock.calls.filter(
       (c: unknown[]) => c[0] === "am:change"
     );
     let finalDoc = serverDocDeleted;
@@ -371,7 +372,7 @@ describe("useRealtimeCollaboration", () => {
     renderHook(() => useRealtimeCollaboration("d1"));
 
     const collaborators = [{ userId: "u1", email: "u1@example.com", color: "#ef4444", selectedEntityId: null }];
-    const presenceCall = (mockSocket.on as ReturnType<typeof vi.fn>).mock.calls.find(
+    const presenceCall = (mockSocket.on as AnyMock).mock.calls.find(
       (c: unknown[]) => c[0] === "presence:state"
     );
     act(() => { (presenceCall![1] as (p: typeof collaborators) => void)(collaborators); });

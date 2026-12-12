@@ -18,7 +18,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
 
       # 키 검증을 여기서 따로 하지 않는다 — 스크립트가 이미 부분 설정을 처리한다:
       # 키 없는 provider는 [skip], 일부만 없으면 [warn] 후 나머지로 진행,

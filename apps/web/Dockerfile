@@ -1,5 +1,5 @@
-FROM node:22-alpine AS builder
-RUN corepack enable && corepack prepare pnpm@10.32.1 --activate
+FROM node:26-alpine AS builder
+RUN npm install -g --ignore-scripts pnpm@10.32.1
 WORKDIR /app
 COPY . .
 RUN pnpm install --frozen-lockfile --ignore-scripts

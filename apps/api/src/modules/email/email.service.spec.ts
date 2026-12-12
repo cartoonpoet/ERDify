@@ -1,6 +1,7 @@
 import * as nodemailer from "nodemailer";
 import type { ConfigService } from "@nestjs/config";
 import { EmailService } from "./email.service";
+import type { AnyMock } from "../../test/mock-types";
 
 vi.mock("nodemailer");
 
@@ -9,7 +10,7 @@ const mockCreateTransport = vi.mocked(nodemailer.createTransport);
 
 describe("EmailService", () => {
   let service: EmailService;
-  let configService: { get: ReturnType<typeof vi.fn> };
+  let configService: { get: AnyMock };
 
   const defaultParams = {
     to: "invitee@example.com",

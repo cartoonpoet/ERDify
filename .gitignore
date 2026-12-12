@@ -4,6 +4,7 @@ dist/
 build/
 coverage/
 .turbo/
+.astro/
 .vite/
 .env
 .env.*

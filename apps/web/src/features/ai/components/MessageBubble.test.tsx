@@ -4,6 +4,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { MessageBubble } from "./MessageBubble";
 import type { AiMessage } from "../store/aiChatSlice";
 import type { DiffChange } from "@erdify/contracts";
+import type { AnyMock } from "@/test/mock-types";
 
 vi.mock("./DiffCard", () => ({
   DiffCard: ({ messageId, onOpenReview }: { messageId: string; diff: DiffChange[]; accepted: boolean | null; onOpenReview: (id: string) => void }) => (
@@ -38,7 +39,7 @@ const makeDiff = (): DiffChange[] => [
 ];
 
 describe("MessageBubble", () => {
-  let onOpenReview: ReturnType<typeof vi.fn>;
+  let onOpenReview: AnyMock;
 
   beforeEach(() => {
     onOpenReview = vi.fn();

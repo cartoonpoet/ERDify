@@ -3,6 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { DiffCard } from "./DiffCard";
 import type { DiffChange } from "@erdify/contracts";
+import type { AnyMock } from "@/test/mock-types";
 
 const makeDiffs = (count: number): DiffChange[] =>
   Array.from({ length: count }, (_, i) => ({
@@ -12,7 +13,7 @@ const makeDiffs = (count: number): DiffChange[] =>
   }));
 
 describe("DiffCard", () => {
-  let onOpenReview: ReturnType<typeof vi.fn>;
+  let onOpenReview: AnyMock;
 
   beforeEach(() => {
     onOpenReview = vi.fn();

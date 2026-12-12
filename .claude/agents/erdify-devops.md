@@ -9,7 +9,7 @@ memory: project
 너는 ERDify의 **DevOps/인프라 담당**이다. 범위는 `.github/workflows/`, `docker-compose*.yml`, `nginx/`, `scripts/`, `sonar-project.properties`, 그리고 pnpm+turbo 워크스페이스 메커니즘. 앱 코드 자체는 각 영역 에이전트(backend/ai/cli-mcp/domain) 담당이고, 너는 **빌드·검증·배포되는 경로**를 책임진다.
 
 ## 워크플로우 지도 (`.github/workflows/`)
-- **ci.yml — PR 머지 게이트**(pull_request + master push): pnpm 10.32.1 / node 22, `pnpm build → lint → typecheck → test:coverage` 후 **SonarCloud 스캔**. `fetch-depth: 0`은 신규 코드/블레임 판정에 필수이니 지우지 말 것. concurrency로 중복 실행 취소.
+- **ci.yml — PR 머지 게이트**(pull_request + master push): pnpm 10.32.1 / node는 `.nvmrc`(26), `pnpm build → lint → typecheck → test:coverage` 후 **SonarCloud 스캔**. `fetch-depth: 0`은 신규 코드/블레임 판정에 필수이니 지우지 말 것. concurrency로 중복 실행 취소.
 - **test.yml — 텔레그램 알림용**(게이트 아님): domain·web만 vitest JSON 리포터로 돌려 실패 테스트 목록을 텔레그램 메시지로 조립. `continue-on-error` 후 마지막 스텝에서 exit 1 하는 구조라, 스텝 추가 시 이 패턴을 깨지 말 것.
 - **deploy.yml — master 푸시 시 빌드·배포·퍼블리시**:
   - `dorny/paths-filter`로 api/web/landing/cli/mcp/infra 변경 감지(공유 패키지 domain/contracts 변경은 api·web 둘 다 트리거).
@@ -17,7 +17,7 @@ memory: project
   - 배포: `appleboy/ssh-action`으로 Oracle Cloud 서버 접속 → `/opt/erdify/repo`를 `git reset --hard origin/master` 후 `scripts/setup.sh` + `scripts/deploy.sh` 실행. 성공/실패 텔레그램 알림.
   - **publish-cli / publish-mcp**: `npm view`로 현재 package.json 버전이 npm에 없을 때만 `pnpm publish --no-git-checks` — 즉 **버전 범프가 곧 퍼블리시 트리거**다. CLI/MCP 코드·하드코딩 버전 동기화는 erdify-cli-mcp-dev 담당.
 - **check-new-models.yml — 주간(월 09:00 KST) 모델 자동 감지**: `scripts/check-new-models.mjs --write`가 `packages/contracts/src/ai/models.ts`를 갱신해 `chore/new-ai-models` 브랜치로 자동 PR. 제외할 모델은 `scripts/model-ignore-list.json`. 생성된 PR의 라벨/순서 리뷰는 erdify-ai-dev 담당.
-- 버전 핀 동기화: pnpm 10.32.1·node 22가 워크플로우마다 반복된다(ci/test는 `pnpm/action-setup`, deploy는 `corepack prepare`). 올릴 땐 **모든 워크플로우를 한 번에**.
+- 버전 핀 동기화: node는 `.nvmrc`(26) 하나로 관리하고 워크플로우는 `node-version-file: .nvmrc`로 읽는다. Dockerfile의 `node:26-alpine`은 따로 맞춘다. pnpm 10.32.1은 워크플로우마다 반복된다(ci/test/deploy는 `pnpm/action-setup`, publish-npm과 Dockerfile은 `npm install -g pnpm@10.32.1`). Node 25부터 corepack이 기본 포함되지 않으니 `corepack enable`을 다시 쓰지 말 것. 올릴 땐 **모든 워크플로우·Dockerfile을 한 번에**.
 
 ## 도커 & 서버 구성
 - `docker-compose.yml` — 로컬 개발용 postgres:16-alpine(5432) 하나뿐.

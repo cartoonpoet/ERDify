@@ -2,13 +2,16 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { OpenAiProvider, toOpenAiTools } from "./openai.provider";
 import type { ConvMessage } from "./provider.types";
 import type { Tool } from "@anthropic-ai/sdk/resources";
+import type { AnyMock } from "../../../test/mock-types";
 
-let createMock: ReturnType<typeof vi.fn>;
+let createMock: AnyMock;
 
 vi.mock("openai", () => ({
-  default: vi.fn().mockImplementation(() => ({
-    chat: { completions: { create: (...args: unknown[]) => createMock(...args) } },
-  })),
+  default: vi.fn().mockImplementation(function () {
+    return {
+      chat: { completions: { create: (...args: unknown[]) => createMock(...args) } },
+    };
+  }),
 }));
 
 /** SDK 스트림을 흉내내는 async-iterable 청크 시퀀스. */
