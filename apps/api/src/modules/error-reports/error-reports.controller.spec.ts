@@ -29,6 +29,14 @@ describe("ErrorReportsController.getOccurrences", () => {
     expect(service.getOccurrences).not.toHaveBeenCalled();
   });
 
+  it("path가 배열로 오면 조회하지 않고 400을 낸다", async () => {
+    const { controller, service } = makeController();
+    await expect(controller.getOccurrences(admin, "5xx", ["/a", "/b"] as unknown as string)).rejects.toThrow(
+      BadRequestException,
+    );
+    expect(service.getOccurrences).not.toHaveBeenCalled();
+  });
+
   it("errorType과 path가 있으면 조회한다", async () => {
     const { controller, service } = makeController();
     await controller.getOccurrences(admin, "5xx", "/api/x");

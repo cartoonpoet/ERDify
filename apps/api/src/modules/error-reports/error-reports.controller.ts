@@ -55,7 +55,8 @@ export class ErrorReportsController {
     if (!ERROR_TYPES.includes(errorType)) {
       throw new BadRequestException(`Invalid errorType: ${errorType}`);
     }
-    if (!path) throw new BadRequestException("path is required");
+    // ?path=a&path=b처럼 배열로 오면 그대로 where에 들어가므로 문자열만 받는다
+    if (typeof path !== "string" || path === "") throw new BadRequestException("path is required");
     const records = await this.service.getOccurrences(errorType, path);
     return records.map((r) => ({
       id: r.id,
